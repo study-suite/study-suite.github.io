@@ -81,11 +81,16 @@
     cards.forEach((c) => front.observe(c));
     new IntersectionObserver(([e]) => { inView = e.isIntersecting; playActive(); }, { threshold: 0.35 }).observe(gallery);
 
-    // The dot fills as the clip plays; at the end the next card comes in.
+    // The dot fills smoothly as the clip plays (every frame, not on the browser's slow
+    // timeupdate ticks); at the end the next card comes in.
+    let ticking = false;
+    function tick() {
+      const v = videos[active];
+      if (v && v.duration) dots[active]?.style.setProperty('--p', (v.currentTime / v.duration).toFixed(4));
+      if (v && !v.paused && !v.ended) requestAnimationFrame(tick); else ticking = false;
+    }
     videos.forEach((v, i) => {
-      v.addEventListener('timeupdate', () => {
-        if (i === active && v.duration) dots[i]?.style.setProperty('--p', (v.currentTime / v.duration).toFixed(3));
-      });
+      v.addEventListener('playing', () => { if (!ticking) { ticking = true; requestAnimationFrame(tick); } });
       v.addEventListener('ended', () => {
         dots[i]?.style.setProperty('--p', 1);
         if (!playing || i !== active) return;
