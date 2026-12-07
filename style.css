@@ -154,17 +154,24 @@ main { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
 .phones .p2 { left: 50%; top: 0; height: 96%; transform: translateX(-50%) scale(calc(1 + var(--h, 0) * 0.04)); z-index: 2; }
 .phones .p3 { right: 2%; transform: translateX(calc(var(--h, 0) * 40px)) rotate(calc(var(--h, 0) * 4deg)); }
 
-/* App sections: the stage pins while you scroll through it (Apple-style); the phone
-   settles in and the features light up one by one. motion.js sets --p from 0 to 1. */
-.app { border-top: 1px solid var(--line); }
-.stage {
+/* The tour: one iPhone stays pinned on the right while the three apps scroll past on the
+   left (Apple-style). Its screen crossfades to each app's recording as that app comes up;
+   the features light up one at a time. motion.js picks the screen and sets --e. */
+.tour {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 64px;
-  align-items: center;
+  border-top: 1px solid var(--line);
+  --dh: min(640px, calc(100vh - 136px));
+}
+.tour .app {
+  min-height: calc(100vh - 56px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   padding: 96px 0;
 }
-.app.flip .copy { order: 2; }
+.tour .app + .app { border-top: 1px solid var(--line); }
 .app-head { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
 .app-head img { width: 56px; height: 56px; border-radius: 13px; }
 .app-head h2 { font-size: 32px; font-weight: 500; letter-spacing: -0.02em; margin: 0; line-height: 1.15; }
@@ -173,23 +180,36 @@ main { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
 .features { list-style: none; margin: 0; padding: 0; }
 .features li { padding: 12px 0; border-top: 1px solid var(--line); color: var(--text-2); }
 .features li strong { color: var(--text); font-weight: 500; }
-.shot { display: flex; justify-content: center; }
-.shot img { height: min(560px, 68vh); width: auto; filter: drop-shadow(var(--shadow-phone)); }
+.shot-sm { display: none; }
 
-.js .scrolly { height: 240vh; }
-.js .scrolly .stage {
+.device {
   position: sticky;
-  top: 56px;
-  height: calc(100vh - 56px);
-  padding: 0;
-}
-.js .scrolly .features li { opacity: 0.28; transition: opacity 300ms var(--ease); }
-.js .scrolly .features li.on { opacity: 1; }
-.js .scrolly .shot img {
-  transform: translateY(calc((1 - var(--e, 0)) * 48px)) scale(calc(0.88 + var(--e, 0) * 0.12));
-  opacity: calc(0.4 + var(--e, 0) * 0.6);
+  top: calc(28px + 50vh - var(--dh) / 2);
+  height: var(--dh);
+  aspect-ratio: 1350 / 2760;
+  margin: calc(50vh - 28px - var(--dh) / 2) auto 0;
+  filter: drop-shadow(var(--shadow-phone));
+  transform: translateY(calc((1 - var(--e, 1)) * 48px)) scale(calc(0.9 + var(--e, 1) * 0.1));
   will-change: transform;
 }
+.device .bezel { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.device .screen {
+  position: absolute;
+  left: 5.26%;
+  top: 2.46%;
+  width: 89.48%;
+  height: 95.16%;
+  object-fit: cover;
+  border-radius: 13.7% / 6.3%;
+  background: #f2f2f7;
+  opacity: 0;
+  transform: scale(0.985);
+  transition: opacity 450ms var(--ease), transform 450ms var(--ease);
+}
+.device .screen.on { opacity: 1; transform: none; }
+
+.js .tour .features li { opacity: 0.28; transition: opacity 300ms var(--ease); }
+.js .tour .features li.on { opacity: 1; }
 
 /* Together */
 .together {
@@ -268,10 +288,9 @@ footer .spacer { margin-right: auto; }
   html { scroll-behavior: auto; }
   .js .reveal, .js .phones img { opacity: 1; transform: none; translate: none; transition: none; }
   .js .chalk path { stroke-dashoffset: 0; transition: none; }
-  .js .scrolly { height: auto; }
-  .js .scrolly .stage { position: static; height: auto; padding: 96px 0; }
-  .js .scrolly .features li { opacity: 1; }
-  .js .scrolly .shot img { transform: none; opacity: 1; }
+  .js .tour .features li { opacity: 1; }
+  .device { transform: none; }
+  .device .screen { transition: none; }
 }
 
 @media (max-width: 860px) {
@@ -281,14 +300,13 @@ footer .spacer { margin-right: auto; }
   .hero { grid-template-columns: 1fr; min-height: 0; padding: 48px 0 64px; gap: 40px; }
   .hero h1 { font-size: 40px; }
   .phones { height: 420px; }
-  .stage, .together { grid-template-columns: 1fr; gap: 40px; padding: 64px 0; }
-  .app.flip .copy { order: 0; }
-  .shot img { height: 480px; }
+  .together { grid-template-columns: 1fr; gap: 40px; padding: 64px 0; }
+  .tour { display: block; }
+  .tour .app { min-height: 0; padding: 64px 0; gap: 40px; }
+  .tour-device { display: none; }
+  .shot-sm { display: block; height: 480px; width: auto; margin: 0 auto; filter: drop-shadow(var(--shadow-phone)); }
   .tagline { font-size: 26px; line-height: 32px; }
-  .js .scrolly { height: auto; }
-  .js .scrolly .stage { position: static; height: auto; padding: 64px 0; }
-  .js .scrolly .features li { opacity: 1; }
-  .js .scrolly .shot img { transform: none; opacity: 1; }
+  .js .tour .features li { opacity: 1; }
   .together h2, .beta h2 { font-size: 32px; }
   .beta { padding: 64px 20px; }
 }

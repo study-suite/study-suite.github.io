@@ -9,7 +9,7 @@
   <meta property="og:description" content="Record the lecture, write it by hand, ask what you missed. Free beta on iPhone.">
   <meta property="og:image" content="img/muhandis-icon.png">
   <link rel="icon" href="img/favicon.png">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -40,9 +40,10 @@
       </div>
     </section>
 
-    <section class="app scrolly flip" id="muhandis">
-      <div class="stage">
-      <div class="copy">
+    <section class="tour" aria-label="The three apps">
+      <div class="tour-copy">
+        <article class="app" id="muhandis" data-screen="0">
+          <div class="copy">
         <div class="app-head reveal">
           <img src="img/muhandis-icon.png" alt="">
           <h2>Muhandis <span class="ar" lang="ar" dir="rtl">مهندس</span></h2>
@@ -55,14 +56,11 @@
           <li data-d="250ms"><strong>Knows your day.</strong> Weather, calendar, reminders and places, when you allow it.</li>
           <li data-d="300ms"><strong>A widget to talk from.</strong> On your Home Screen and in CarPlay.</li>
         </ul>
-      </div>
-      <div class="shot reveal"><img src="img/muhandis-phone.png" alt="Muhandis home screen with the bear asking what we're working on" loading="lazy"></div>
           </div>
-    </section>
-
-    <section class="app scrolly" id="sabbora">
-      <div class="stage">
-      <div class="copy">
+          <img class="shot-sm" src="img/muhandis-phone.png" alt="Muhandis home screen with the bear asking what we're working on" loading="lazy">
+        </article>
+        <article class="app" id="sabbora" data-screen="1">
+          <div class="copy">
         <div class="app-head reveal">
           <img src="img/sabbora-icon.png" alt="">
           <h2>Sabbora <span class="ar" lang="ar" dir="rtl">سبّورة</span></h2>
@@ -75,14 +73,11 @@
           <li data-d="250ms"><strong>English and Egyptian Arabic.</strong> Including the mix of both.</li>
           <li data-d="300ms"><strong>From your wrist.</strong> Start recording on Apple Watch, from Control Center or the Action Button.</li>
         </ul>
-      </div>
-      <div class="shot reveal"><img src="img/sabbora-phone.png" alt="A Sabbora recap of a lecture on recursion, with a summary, a to-do and key points" loading="lazy"></div>
           </div>
-    </section>
-
-    <section class="app scrolly flip" id="kurrasa">
-      <div class="stage">
-      <div class="copy">
+          <img class="shot-sm" src="img/sabbora-phone.png" alt="A Sabbora recap of a lecture on recursion, with a summary, a to-do and key points" loading="lazy">
+        </article>
+        <article class="app" id="kurrasa" data-screen="2">
+          <div class="copy">
         <div class="app-head reveal">
           <img src="img/kurrasa-icon.png" alt="">
           <h2>Kurrasa <span class="ar" lang="ar" dir="rtl">كرّاسة</span></h2>
@@ -95,9 +90,18 @@
           <li data-d="250ms"><strong>Search your handwriting.</strong> And ask questions about your notes.</li>
           <li data-d="300ms"><strong>On every device.</strong> Notes stay in sync through iCloud.</li>
         </ul>
-      </div>
-      <div class="shot reveal"><img src="img/kurrasa-phone.png" alt="Kurrasa's notes library with handwritten physics, waves and calculus notes" loading="lazy"></div>
           </div>
+          <img class="shot-sm" src="img/kurrasa-phone.png" alt="Kurrasa's notes library with handwritten physics, waves and calculus notes" loading="lazy">
+        </article>
+      </div>
+      <div class="tour-device">
+        <div class="device">
+          <video class="screen on" src="video/muhandis.mp4" poster="video/muhandis.jpg" muted playsinline loop preload="auto" aria-hidden="true"></video>
+          <video class="screen" src="video/sabbora.mp4" poster="video/sabbora.jpg" muted playsinline loop preload="metadata" aria-hidden="true"></video>
+          <video class="screen" src="video/kurrasa.mp4" poster="video/kurrasa.jpg" muted playsinline loop preload="metadata" aria-hidden="true"></video>
+          <img class="bezel" src="img/iphone-bezel.png" alt="">
+        </div>
+      </div>
     </section>
 
     <section class="together">
@@ -135,6 +139,6 @@
     <a href="privacy/">Privacy</a>
   </footer>
 
-  <script src="motion.js?v=3" defer></script>
+  <script src="motion.js?v=4" defer></script>
 </body>
 </html>

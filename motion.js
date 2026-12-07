@@ -1,6 +1,7 @@
-// Apple-style scrolling. Each app section pins while you scroll through it: the phone
-// settles in and the features light up one at a time. The hero's phones spread a little
-// as you leave it. Everything else rises in once as it comes into view. Nothing loops.
+// Apple-style scrolling. One iPhone stays pinned beside the three apps; as each app comes
+// up, the phone's screen crossfades to that app's recording and plays it. The features
+// light up one at a time as they reach the middle of the screen. The hero's phones spread
+// a little as you leave it. Everything else rises in once as it comes into view.
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const small = matchMedia('(max-width: 860px)');
@@ -20,10 +21,39 @@
   const ease = (t) => 1 - Math.pow(1 - t, 3);
   const hero = document.querySelector('.hero');
   const phones = document.querySelector('.phones');
-  const sections = [...document.querySelectorAll('.scrolly')].map((el) => ({
-    el,
-    items: [...el.querySelectorAll('.features li')],
-  }));
+  const tour = document.querySelector('.tour');
+  const device = document.querySelector('.device');
+  const apps = [...document.querySelectorAll('.tour .app')];
+  const screens = [...document.querySelectorAll('.device .screen')];
+  const items = [...document.querySelectorAll('.tour .features li')];
+
+  let current = -1;
+  let visible = false;
+  function show(i) {
+    if (i === current) return;
+    current = i;
+    screens.forEach((v, j) => {
+      v.classList.toggle('on', j === i);
+      if (j !== i) v.pause();
+    });
+    play();
+  }
+  function play() {
+    const v = screens[current];
+    if (!v || reduce.matches || small.matches || !visible) return;
+    v.currentTime = 0;
+    v.play().catch(() => {});   // autoplay refused: the poster stays, which is fine
+  }
+
+  // Only play while the phone is on screen.
+  if (device && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => {
+      const was = visible;
+      visible = e.isIntersecting;
+      if (visible && !was) play();
+      if (!visible) screens.forEach((v) => v.pause());
+    }, { threshold: 0.2 }).observe(device);
+  }
 
   let queued = false;
   function frame() {
@@ -36,19 +66,19 @@
       phones.style.setProperty('--h', ease(h).toFixed(3));
     }
 
-    for (const { el, items } of sections) {
-      if (still) {
-        el.style.removeProperty('--e');
-        items.forEach((li) => li.classList.add('on'));
-        continue;
-      }
-      const r = el.getBoundingClientRect();
-      // 0 when the section's top reaches the top, 1 when its end leaves.
-      const p = clamp(-r.top / (r.height - vh));
-      // The phone settles in while the section scrolls into view.
-      const enter = clamp(1 - r.top / vh);
-      el.style.setProperty('--e', ease(enter).toFixed(3));
-      items.forEach((li, i) => li.classList.toggle('on', p >= i / (items.length + 0.5)));
+    if (tour && device) {
+      // The phone settles in as the tour scrolls into view.
+      const enter = still ? 1 : clamp(1 - tour.getBoundingClientRect().top / vh);
+      device.style.setProperty('--e', ease(enter).toFixed(3));
+
+      // The app whose block holds the middle of the screen owns the phone.
+      let pick = 0;
+      apps.forEach((a, i) => { if (a.getBoundingClientRect().top < vh * 0.5) pick = i; });
+      show(pick);
+    }
+
+    for (const li of items) {
+      li.classList.toggle('on', still || li.getBoundingClientRect().top < vh * 0.72);
     }
   }
   const request = () => { if (!queued) { queued = true; requestAnimationFrame(frame); } };
