@@ -4,115 +4,122 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Study Suite: Muhandis, Sabbora and Kurrasa</title>
-  <meta name="description" content="Three iPhone apps that work together: Muhandis, an AI you can talk to; Sabbora, which writes up your lectures; and Kurrasa, a notebook for handwriting and notes.">
+  <meta name="description" content="Three iPhone apps for getting through lectures: Sabbora writes up your lectures, Kurrasa holds your handwritten notes, and Muhandis answers what you missed.">
   <meta property="og:title" content="Study Suite">
-  <meta property="og:description" content="Muhandis, Sabbora and Kurrasa: three apps that work together. Free beta on iPhone.">
+  <meta property="og:description" content="Record the lecture, write it by hand, ask what you missed. Free beta on iPhone.">
   <meta property="og:image" content="img/muhandis-icon.png">
   <link rel="icon" href="img/favicon.png">
   <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
   <nav class="nav">
     <div class="nav-inner">
       <a class="brand" href="./">Study Suite</a>
-      <a href="#muhandis">Muhandis</a>
-      <a href="#sabbora">Sabbora</a>
-      <a href="#kurrasa">Kurrasa</a>
-      <a href="support/">Support</a>
+      <a class="hide-sm" href="#muhandis">Muhandis</a>
+      <a class="hide-sm" href="#sabbora">Sabbora</a>
+      <a class="hide-sm" href="#kurrasa">Kurrasa</a>
+      <a class="button" href="#beta">Join the beta</a>
     </div>
   </nav>
 
   <main>
     <section class="hero">
-      <div class="hero-icons">
-        <img src="img/muhandis-icon.png" alt="Muhandis app icon">
-        <img src="img/sabbora-icon.png" alt="Sabbora app icon">
-        <img src="img/kurrasa-icon.png" alt="Kurrasa app icon">
+      <div>
+        <h1 class="reveal">Record the lecture, write it by hand, ask what you <span class="chalk">missed<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 13 C 40 6, 90 5, 130 8 S 185 12, 197 7"/></svg></span></h1>
+        <p class="lead reveal" style="--d:60ms">Sabbora, Kurrasa and Muhandis are three iPhone apps that work on their own and share what they know. Made by a student, for students.</p>
+        <div class="reveal" style="--d:120ms">
+          <a class="button" href="#beta">Join the free beta</a>
+          <p class="fine">iPhone, with Sabbora and Kurrasa on iPad too</p>
+        </div>
       </div>
-      <h1>Three apps.<br>One study setup.</h1>
-      <p>An AI you can talk to, lectures written up for you, and a notebook for everything you write by hand. Made by a student, for students.</p>
-      <a class="button" href="#beta">Join the Free Beta</a>
-      <p class="fine">For iPhone. Sabbora and Kurrasa on iPad too.</p>
+      <div class="phones" aria-label="Muhandis, Sabbora and Kurrasa on iPhone">
+        <img class="p1" src="img/muhandis-phone.png" alt="Muhandis home screen">
+        <img class="p2" src="img/sabbora-phone.png" alt="A Sabbora lecture recap">
+        <img class="p3" src="img/kurrasa-phone.png" alt="Kurrasa notes library">
+      </div>
     </section>
 
-    <section class="app muhandis" id="muhandis">
+    <section class="app flip" id="muhandis">
       <div class="copy">
-        <div class="app-head">
+        <div class="app-head reveal">
           <img src="img/muhandis-icon.png" alt="">
-          <h2>Muhandis <span class="ar" lang="ar">مهندس</span></h2>
+          <h2>Muhandis <span class="ar" lang="ar" dir="rtl">مهندس</span></h2>
         </div>
-        <p class="tagline">Ask anything. Out loud, if you like.</p>
-        <ul>
-          <li><strong>Your pick of AI.</strong> Apple Intelligence on your iPhone, or your own key for OpenAI, Anthropic, Google and more.</li>
-          <li><strong>Talk to the bear.</strong> Tap it and ask. It answers out loud, in the app and in CarPlay.</li>
-          <li><strong>A team that works for you.</strong> Set up bots that look things up, browse websites and keep going when you switch apps.</li>
-          <li><strong>Knows your day.</strong> Weather, calendar, reminders and places, when you allow it.</li>
-          <li><strong>A widget to talk from.</strong> On your Home Screen and in CarPlay.</li>
+        <p class="tagline reveal" style="--d:60ms">Ask anything, out loud if you like</p>
+        <ul class="features">
+          <li class="reveal" style="--d:100ms"><strong>Your pick of AI.</strong> Apple Intelligence on your iPhone, or your own key for OpenAI, Anthropic, Google and more.</li>
+          <li class="reveal" style="--d:150ms"><strong>Talk to the bear.</strong> Tap it and ask. It answers out loud, in the app and in CarPlay.</li>
+          <li class="reveal" style="--d:200ms"><strong>A team that works for you.</strong> Bots that look things up, browse websites and keep going when you switch apps.</li>
+          <li class="reveal" style="--d:250ms"><strong>Knows your day.</strong> Weather, calendar, reminders and places, when you allow it.</li>
+          <li class="reveal" style="--d:300ms"><strong>A widget to talk from.</strong> On your Home Screen and in CarPlay.</li>
         </ul>
       </div>
-      <div class="shot"><img src="img/muhandis.jpg" alt="Muhandis home screen with the bear asking what we're working on" loading="lazy"></div>
+      <div class="shot reveal"><img src="img/muhandis-phone.png" alt="Muhandis home screen with the bear asking what we're working on" loading="lazy"></div>
     </section>
 
-    <section class="app sabbora" id="sabbora">
+    <section class="app" id="sabbora">
       <div class="copy">
-        <div class="app-head">
+        <div class="app-head reveal">
           <img src="img/sabbora-icon.png" alt="">
-          <h2>Sabbora <span class="ar" lang="ar">سبّورة</span></h2>
+          <h2>Sabbora <span class="ar" lang="ar" dir="rtl">سبّورة</span></h2>
         </div>
-        <p class="tagline">Your notes, written before class ends.</p>
-        <ul>
-          <li><strong>Captions as they speak.</strong> Press record and every word is written down, live, on your iPhone.</li>
-          <li><strong>A recap for every lecture.</strong> Summary, key points, what's due, and a quiz to check yourself.</li>
-          <li><strong>Photos of the board.</strong> Snap it and it's read into the notes.</li>
-          <li><strong>English and Egyptian Arabic.</strong> Including the mix of both.</li>
-          <li><strong>From your wrist.</strong> Start recording on Apple Watch, from Control Center or the Action Button.</li>
+        <p class="tagline reveal" style="--d:60ms">Your notes, written before class ends</p>
+        <ul class="features">
+          <li class="reveal" style="--d:100ms"><strong>Captions as they speak.</strong> Press record and every word is written down, live, on your iPhone.</li>
+          <li class="reveal" style="--d:150ms"><strong>A recap for every lecture.</strong> Summary, key points, what's due, and a quiz to check yourself.</li>
+          <li class="reveal" style="--d:200ms"><strong>Photos of the board.</strong> Snap it and it's read into the notes.</li>
+          <li class="reveal" style="--d:250ms"><strong>English and Egyptian Arabic.</strong> Including the mix of both.</li>
+          <li class="reveal" style="--d:300ms"><strong>From your wrist.</strong> Start recording on Apple Watch, from Control Center or the Action Button.</li>
         </ul>
       </div>
-      <div class="shot"><img src="img/sabbora.jpg" alt="A Sabbora lecture recap with a summary, a to-do and key points" loading="lazy"></div>
+      <div class="shot reveal"><img src="img/sabbora-phone.png" alt="A Sabbora recap of a lecture on recursion, with a summary, a to-do and key points" loading="lazy"></div>
     </section>
 
-    <section class="app kurrasa" id="kurrasa">
+    <section class="app flip" id="kurrasa">
       <div class="copy">
-        <div class="app-head">
+        <div class="app-head reveal">
           <img src="img/kurrasa-icon.png" alt="">
-          <h2>Kurrasa <span class="ar" lang="ar">كرّاسة</span></h2>
+          <h2>Kurrasa <span class="ar" lang="ar" dir="rtl">كرّاسة</span></h2>
         </div>
-        <p class="tagline">Write it by hand. Find it in a second.</p>
-        <ul>
-          <li><strong>Handwriting that feels right.</strong> Apple Pencil or your finger, with perfect shapes and a lasso.</li>
-          <li><strong>Everything on one page.</strong> Typed text, photos, PDFs and audio.</li>
-          <li><strong>Replay the class.</strong> Tap your writing to hear what was said at that moment.</li>
-          <li><strong>Search your handwriting.</strong> And ask questions about your notes.</li>
-          <li><strong>On every device.</strong> Notes stay in sync through iCloud.</li>
+        <p class="tagline reveal" style="--d:60ms">Write it by hand, find it in a second</p>
+        <ul class="features">
+          <li class="reveal" style="--d:100ms"><strong>Handwriting that feels right.</strong> Apple Pencil or your finger, with perfect shapes and a lasso.</li>
+          <li class="reveal" style="--d:150ms"><strong>Everything on one page.</strong> Typed text, photos, PDFs and audio.</li>
+          <li class="reveal" style="--d:200ms"><strong>Replay the class.</strong> Play the recording and your writing appears as it was said.</li>
+          <li class="reveal" style="--d:250ms"><strong>Search your handwriting.</strong> And ask questions about your notes.</li>
+          <li class="reveal" style="--d:300ms"><strong>On every device.</strong> Notes stay in sync through iCloud.</li>
         </ul>
       </div>
-      <div class="shot"><img src="img/kurrasa.jpg" alt="Kurrasa's notes library with handwritten physics, waves and calculus notes" loading="lazy"></div>
+      <div class="shot reveal"><img src="img/kurrasa-phone.png" alt="Kurrasa's notes library with handwritten physics, waves and calculus notes" loading="lazy"></div>
     </section>
 
     <section class="together">
-      <h2>Better together.</h2>
-      <p>Each app works on its own. Put them side by side and they share what they know.</p>
-      <div class="grid3">
-        <div class="tile">
-          <h3>One set of keys</h3>
-          <p>Add an AI key once and all three apps can use it. No key? Apple Intelligence does the work on your iPhone.</p>
-        </div>
-        <div class="tile">
-          <h3>Ask about your classes</h3>
-          <p>Bring a lecture from Sabbora or a note from Kurrasa into a Muhandis chat and ask about it.</p>
-        </div>
-        <div class="tile">
-          <h3>Private by default</h3>
-          <p>No accounts and no ads. Your recordings and notes stay on your devices unless you choose a cloud AI.</p>
-        </div>
+      <div class="reveal">
+        <h2>Better together</h2>
+        <p>Each app works on its own. Side by side, they share what they know.</p>
       </div>
+      <dl class="points">
+        <div class="reveal" style="--d:60ms">
+          <dt>One set of keys</dt>
+          <dd>Add an AI key once and all three apps can use it. No key? Apple Intelligence does the work on your iPhone.</dd>
+        </div>
+        <div class="reveal" style="--d:120ms">
+          <dt>Ask about your classes</dt>
+          <dd>Bring a lecture from Sabbora or a note from Kurrasa into a Muhandis chat and ask about it.</dd>
+        </div>
+        <div class="reveal" style="--d:180ms">
+          <dt>Private by default</dt>
+          <dd>No accounts and no ads. Recordings and notes stay on your devices unless you choose a cloud AI.</dd>
+        </div>
+      </dl>
     </section>
 
-    <section class="beta" id="beta">
-      <h2>Try them first.</h2>
+    <section class="beta reveal" id="beta">
+      <h2>Try them first</h2>
       <p>The apps are in a free beta on TestFlight. Sign up, and if you're picked you'll get a personal invite on Instagram.</p>
-      <a class="button" href="https://docs.google.com/forms/d/e/1FAIpQLScZs5Kiqa75AzRdX8w_tebdP-WIdBWma6k5vxbaYwR5XY3mXg/viewform" rel="noopener">Sign Up for the Beta</a>
-      <p class="fine">No email needed.</p>
+      <a class="button" href="https://docs.google.com/forms/d/e/1FAIpQLScZs5Kiqa75AzRdX8w_tebdP-WIdBWma6k5vxbaYwR5XY3mXg/viewform" rel="noopener">Sign up for the beta</a>
+      <p class="fine">No email needed</p>
     </section>
   </main>
 
@@ -121,5 +128,7 @@
     <a href="support/">Support</a>
     <a href="privacy/">Privacy</a>
   </footer>
+
+  <script src="motion.js" defer></script>
 </body>
 </html>
