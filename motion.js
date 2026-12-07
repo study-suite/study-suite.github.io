@@ -6,6 +6,24 @@
 //   zooms in on what the pill is about.
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+
+  // Clips follow the page's light or dark look: videos have no <picture>, so swap the
+  // source here (and again if the look changes while the page is open).
+  const darkMQ = matchMedia('(prefers-color-scheme: dark)');
+  function matchScheme() {
+    document.querySelectorAll('video[data-dark-src]').forEach((v) => {
+      v.dataset.lightSrc ??= v.getAttribute('src');
+      v.dataset.lightPoster ??= v.getAttribute('poster');
+      const src = darkMQ.matches ? v.dataset.darkSrc : v.dataset.lightSrc;
+      if (v.getAttribute('src') === src) return;
+      const wasPlaying = !v.paused;
+      v.poster = darkMQ.matches ? v.dataset.darkPoster : v.dataset.lightPoster;
+      v.src = src;
+      if (wasPlaying) v.play().catch(() => {});
+    });
+  }
+  matchScheme();
+  darkMQ.addEventListener?.('change', matchScheme);
   const small = matchMedia('(max-width: 860px)');
 
   // Rise in once on view.
