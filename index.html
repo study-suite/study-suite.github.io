@@ -9,7 +9,7 @@
   <meta property="og:description" content="Record the lecture, write it by hand, ask what you missed. Free beta on iPhone.">
   <meta property="og:image" content="img/muhandis-icon.png">
   <link rel="icon" href="img/favicon.png">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -27,7 +27,7 @@
     <section class="hero">
       <div>
         <h1 class="reveal">Record the lecture, write it by hand, ask what you <span class="chalk">missed<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 13 C 40 6, 90 5, 130 8 S 185 12, 197 7"/></svg></span></h1>
-        <p class="lead reveal" style="--d:60ms">Sabbora, Kurrasa and Muhandis are three iPhone apps that work on their own and share what they know. Made by a student, for students.</p>
+        <p class="lead reveal" style="--d:60ms">Sabbora, Kurrasa and Muhandis are three iPhone apps that work on their own and share what they know. Made by <a href="https://eportfolio-yousef.me/" rel="noopener">a student</a>, for students.</p>
         <div class="reveal" style="--d:120ms">
           <a class="button" href="#beta">Join the free beta</a>
           <p class="fine">iPhone, with Sabbora and Kurrasa on iPad too</p>
@@ -40,67 +40,107 @@
       </div>
     </section>
 
-    <section class="tour" aria-label="The three apps">
-      <div class="tour-copy">
-        <article class="app" id="muhandis" data-screen="0">
-          <div class="copy">
-        <div class="app-head reveal">
-          <img src="img/muhandis-icon.png" alt="">
-          <h2>Muhandis <span class="ar" lang="ar" dir="rtl">مهندس</span></h2>
-        </div>
-        <p class="tagline reveal" style="--d:60ms">Ask anything, out loud if you like</p>
-        <ul class="features">
-          <li data-d="100ms"><strong>Your pick of AI.</strong> Apple Intelligence on your iPhone, or your own key for OpenAI, Anthropic, Google and more.</li>
-          <li data-d="150ms"><strong>Talk to the bear.</strong> Tap it and ask. It answers out loud, in the app and in CarPlay.</li>
-          <li data-d="200ms"><strong>A team that works for you.</strong> Bots that look things up, browse websites and keep going when you switch apps.</li>
-          <li data-d="250ms"><strong>Knows your day.</strong> Weather, calendar, reminders and places, when you allow it.</li>
-          <li data-d="300ms"><strong>A widget to talk from.</strong> On your Home Screen and in CarPlay.</li>
-        </ul>
-          </div>
-          <img class="shot-sm" src="img/muhandis-phone.png" alt="Muhandis home screen with the bear asking what we're working on" loading="lazy">
-        </article>
-        <article class="app" id="sabbora" data-screen="1">
-          <div class="copy">
-        <div class="app-head reveal">
-          <img src="img/sabbora-icon.png" alt="">
-          <h2>Sabbora <span class="ar" lang="ar" dir="rtl">سبّورة</span></h2>
-        </div>
-        <p class="tagline reveal" style="--d:60ms">Your notes, written before class ends</p>
-        <ul class="features">
-          <li data-d="100ms"><strong>Captions as they speak.</strong> Press record and every word is written down, live, on your iPhone.</li>
-          <li data-d="150ms"><strong>A recap for every lecture.</strong> Summary, key points, what's due, and a quiz to check yourself.</li>
-          <li data-d="200ms"><strong>Photos of the board.</strong> Snap it and it's read into the notes.</li>
-          <li data-d="250ms"><strong>English and Egyptian Arabic.</strong> Including the mix of both.</li>
-          <li data-d="300ms"><strong>From your wrist.</strong> Start recording on Apple Watch, from Control Center or the Action Button.</li>
-        </ul>
-          </div>
-          <img class="shot-sm" src="img/sabbora-phone.png" alt="A Sabbora recap of a lecture on recursion, with a summary, a to-do and key points" loading="lazy">
-        </article>
-        <article class="app" id="kurrasa" data-screen="2">
-          <div class="copy">
-        <div class="app-head reveal">
-          <img src="img/kurrasa-icon.png" alt="">
-          <h2>Kurrasa <span class="ar" lang="ar" dir="rtl">كرّاسة</span></h2>
-        </div>
-        <p class="tagline reveal" style="--d:60ms">Write it by hand, find it in a second</p>
-        <ul class="features">
-          <li data-d="100ms"><strong>Handwriting that feels right.</strong> Apple Pencil or your finger, with perfect shapes and a lasso.</li>
-          <li data-d="150ms"><strong>Everything on one page.</strong> Typed text, photos, PDFs and audio.</li>
-          <li data-d="200ms"><strong>Replay the class.</strong> Play the recording and your writing appears as it was said.</li>
-          <li data-d="250ms"><strong>Search your handwriting.</strong> And ask questions about your notes.</li>
-          <li data-d="300ms"><strong>On every device.</strong> Notes stay in sync through iCloud.</li>
-        </ul>
-          </div>
-          <img class="shot-sm" src="img/kurrasa-phone.png" alt="Kurrasa's notes library with handwritten physics, waves and calculus notes" loading="lazy">
-        </article>
+    <section class="highlights" aria-label="Highlights">
+      <div class="section-head">
+        <h2 class="reveal">Get the highlights.</h2>
       </div>
-      <div class="tour-device">
-        <div class="device">
-          <video class="screen on" src="video/muhandis.mp4" poster="video/muhandis.jpg" muted playsinline loop preload="auto" aria-hidden="true"></video>
-          <video class="screen" src="video/sabbora.mp4" poster="video/sabbora.jpg" muted playsinline loop preload="metadata" aria-hidden="true"></video>
-          <video class="screen" src="video/kurrasa.mp4" poster="video/kurrasa.jpg" muted playsinline loop preload="metadata" aria-hidden="true"></video>
-          <img class="bezel" src="img/iphone-bezel.png" alt="">
+      <div class="gallery" tabindex="-1">
+        <figure class="card">
+          <figcaption>Ask Muhandis anything. Type it or tap the bear and say it.</figcaption>
+          <div class="device"><video class="screen on" src="video/ask.mp4" poster="video/ask.jpg" muted playsinline preload="metadata" aria-hidden="true"></video><img class="bezel" src="img/iphone-bezel.png" alt=""></div>
+        </figure>
+        <figure class="card">
+          <figcaption>A team of bots that look things up for you, and keep going when you switch apps.</figcaption>
+          <div class="device"><video class="screen on" src="video/muhandis.mp4" poster="video/muhandis.jpg" muted playsinline preload="metadata" aria-hidden="true"></video><img class="bezel" src="img/iphone-bezel.png" alt=""></div>
+        </figure>
+        <figure class="card">
+          <figcaption>Sabbora writes up every lecture. Summary, key points, what's due and a quiz.</figcaption>
+          <div class="device"><video class="screen on" src="video/sabbora.mp4" poster="video/sabbora.jpg" muted playsinline preload="metadata" aria-hidden="true"></video><img class="bezel" src="img/iphone-bezel.png" alt=""></div>
+        </figure>
+        <figure class="card">
+          <figcaption>Kurrasa keeps your handwritten notes, and finds any of them in a second.</figcaption>
+          <div class="device"><video class="screen on" src="video/kurrasa.mp4" poster="video/kurrasa.jpg" muted playsinline preload="metadata" aria-hidden="true"></video><img class="bezel" src="img/iphone-bezel.png" alt=""></div>
+        </figure>
+      </div>
+      <div class="gallery-controls">
+        <div class="dots" role="tablist" aria-label="Choose a highlight">
+          <button role="tab" aria-label="Muhandis: ask anything"></button>
+          <button role="tab" aria-label="Muhandis: a team of bots"></button>
+          <button role="tab" aria-label="Sabbora: lecture recaps"></button>
+          <button role="tab" aria-label="Kurrasa: handwritten notes"></button>
         </div>
+        <button class="playpause" aria-label="Pause"><svg viewBox="0 0 20 20" aria-hidden="true"><rect class="i-pause" x="5" y="4" width="3.4" height="12" rx="1"/><rect class="i-pause" x="11.6" y="4" width="3.4" height="12" rx="1"/><path class="i-play" d="M6 4.2v11.6c0 .7.8 1.1 1.4.7l8.6-5.8c.5-.3.5-1.1 0-1.4L7.4 3.5C6.8 3.1 6 3.5 6 4.2z"/></svg></button>
+      </div>
+    </section>
+
+    <section class="viewer" aria-label="Take a closer look">
+      <div class="section-head">
+        <h2 class="reveal">One phone.<br>Three apps.</h2>
+      </div>
+      <div class="viewer-body">
+        <div class="viewer-nav">
+          <div class="steps">
+            <button class="step up" aria-label="Previous"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 12.5l5-5 5 5"/></svg></button>
+            <button class="step down" aria-label="Next"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5"/></svg></button>
+          </div>
+          <ul class="pills">
+            <li data-screen="m-home" data-zoom="1.55,0.5,0.17"><button><img src="img/muhandis-icon.png" alt=""><span class="name">Ask anything</span><span class="more"><strong>Ask anything.</strong> Type a question or tap the bear and say it. Muhandis answers with Apple Intelligence, or your own AI key.</span></button></li>
+            <li data-screen="m-team" data-zoom="1.3,0.5,0.3"><button><img src="img/muhandis-icon.png" alt=""><span class="name">A team of bots</span><span class="more"><strong>A team of bots.</strong> The Chief of Staff hands work to bots that look things up, browse websites and run on a schedule.</span></button></li>
+            <li data-screen="s-home" data-zoom="1.5,0.5,0.3"><button><img src="img/sabbora-icon.png" alt=""><span class="name">Record a lecture</span><span class="more"><strong>Record a lecture.</strong> One tap and every word is written down live, in English or Egyptian Arabic.</span></button></li>
+            <li data-screen="s-recap" data-zoom="1,0.5,0.5"><button><img src="img/sabbora-icon.png" alt=""><span class="name">A recap for every class</span><span class="more"><strong>A recap for every class.</strong> A summary, what's due and the key points, written before you leave the room.</span></button></li>
+            <li data-screen="s-points" data-zoom="1.4,0.5,0.55"><button><img src="img/sabbora-icon.png" alt=""><span class="name">Terms and a quiz</span><span class="more"><strong>Terms and a quiz.</strong> The words that matter, explained, and a quiz to check yourself.</span></button></li>
+            <li data-screen="k-library" data-zoom="1,0.5,0.5"><button><img src="img/kurrasa-icon.png" alt=""><span class="name">All your notes</span><span class="more"><strong>All your notes.</strong> Every notebook in one place, synced through your own iCloud.</span></button></li>
+            <li data-screen="k-note" data-zoom="1.6,0.48,0.42"><button><img src="img/kurrasa-icon.png" alt=""><span class="name">Write it by hand</span><span class="more"><strong>Write it by hand.</strong> Apple Pencil or your finger, perfect shapes, and handwriting you can search.</span></button></li>
+          </ul>
+        </div>
+        <div class="viewer-stage">
+          <div class="device">
+            <img class="screen" data-name="m-home" src="img/screens/m-home.jpg" alt="Muhandis home screen with the ask bar">
+            <img class="screen" data-name="m-team" src="img/screens/m-team.jpg" alt="Muhandis Team tab with the Chief of Staff" loading="lazy">
+            <img class="screen" data-name="s-home" src="img/screens/s-home.jpg" alt="Sabbora home screen with the Record a lecture card" loading="lazy">
+            <img class="screen" data-name="s-recap" src="img/screens/s-recap.jpg" alt="A Sabbora recap with a summary and a to-do" loading="lazy">
+            <img class="screen" data-name="s-points" src="img/screens/s-points.jpg" alt="Sabbora key points and terms" loading="lazy">
+            <img class="screen" data-name="k-library" src="img/screens/k-library.jpg" alt="Kurrasa's notes library" loading="lazy">
+            <img class="screen" data-name="k-note" src="img/screens/k-note.jpg" alt="A handwritten Kurrasa note about forces on a slope" loading="lazy">
+            <img class="bezel" src="img/iphone-bezel.png" alt="">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="story" id="muhandis">
+      <p class="eyebrow reveal"><img src="img/muhandis-icon.png" alt="">Muhandis <span lang="ar" dir="rtl">مهندس</span></p>
+      <h2 class="reveal" style="--d:60ms">Ask anything.<br>Out loud if you like.</h2>
+      <div class="grid">
+        <p class="reveal"><strong>Your pick of AI.</strong> Apple Intelligence on your iPhone, or your own key for OpenAI, Anthropic, Google and more.</p>
+        <p class="reveal" style="--d:60ms"><strong>Talk to the bear.</strong> Tap it and ask. It answers out loud, in the app and in CarPlay.</p>
+        <p class="reveal" style="--d:120ms"><strong>A team that works for you.</strong> Bots that look things up, browse websites and keep going when you switch apps.</p>
+        <p class="reveal"><strong>Knows your day.</strong> Weather, calendar, reminders and places, when you allow it.</p>
+        <p class="reveal" style="--d:60ms"><strong>A widget to talk from.</strong> On your Home Screen and in CarPlay.</p>
+      </div>
+    </section>
+
+    <section class="story" id="sabbora">
+      <p class="eyebrow reveal"><img src="img/sabbora-icon.png" alt="">Sabbora <span lang="ar" dir="rtl">سبّورة</span></p>
+      <h2 class="reveal" style="--d:60ms">Your notes, written<br>before class ends.</h2>
+      <div class="grid">
+        <p class="reveal"><strong>Captions as they speak.</strong> Press record and every word is written down, live, on your iPhone.</p>
+        <p class="reveal" style="--d:60ms"><strong>A recap for every lecture.</strong> Summary, key points, what's due, and a quiz to check yourself.</p>
+        <p class="reveal" style="--d:120ms"><strong>Photos of the board.</strong> Snap it and it's read into the notes.</p>
+        <p class="reveal"><strong>English and Egyptian Arabic.</strong> Including the mix of both.</p>
+        <p class="reveal" style="--d:60ms"><strong>From your wrist.</strong> Start recording on Apple Watch, from Control Center or the Action Button.</p>
+      </div>
+    </section>
+
+    <section class="story" id="kurrasa">
+      <p class="eyebrow reveal"><img src="img/kurrasa-icon.png" alt="">Kurrasa <span lang="ar" dir="rtl">كرّاسة</span></p>
+      <h2 class="reveal" style="--d:60ms">Write it by hand.<br>Find it in a second.</h2>
+      <div class="grid">
+        <p class="reveal"><strong>Handwriting that feels right.</strong> Apple Pencil or your finger, with perfect shapes and a lasso.</p>
+        <p class="reveal" style="--d:60ms"><strong>Everything on one page.</strong> Typed text, photos, PDFs and audio.</p>
+        <p class="reveal" style="--d:120ms"><strong>Replay the class.</strong> Play the recording and your writing appears as it was said.</p>
+        <p class="reveal"><strong>Search your handwriting.</strong> And ask questions about your notes.</p>
+        <p class="reveal" style="--d:60ms"><strong>On every device.</strong> Notes stay in sync through iCloud.</p>
       </div>
     </section>
 
@@ -134,11 +174,11 @@
   </main>
 
   <footer>
-    <span class="spacer">Study Suite</span>
+    <span class="spacer">Study Suite · Made by <a href="https://eportfolio-yousef.me/" rel="noopener">Yousef Abdelsalam</a></span>
     <a href="support/">Support</a>
     <a href="privacy/">Privacy</a>
   </footer>
 
-  <script src="motion.js?v=4" defer></script>
+  <script src="motion.js?v=5" defer></script>
 </body>
 </html>

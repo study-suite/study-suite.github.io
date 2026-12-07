@@ -41,6 +41,7 @@ html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 
 body {
   margin: 0;
+  overflow-x: clip;
   background: var(--bg);
   color: var(--text);
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -154,44 +155,8 @@ main { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
 .phones .p2 { left: 50%; top: 0; height: 96%; transform: translateX(-50%) scale(calc(1 + var(--h, 0) * 0.04)); z-index: 2; }
 .phones .p3 { right: 2%; transform: translateX(calc(var(--h, 0) * 40px)) rotate(calc(var(--h, 0) * 4deg)); }
 
-/* The tour: one iPhone stays pinned on the right while the three apps scroll past on the
-   left (Apple-style). Its screen crossfades to each app's recording as that app comes up;
-   the features light up one at a time. motion.js picks the screen and sets --e. */
-.tour {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 64px;
-  border-top: 1px solid var(--line);
-  --dh: min(640px, calc(100vh - 136px));
-}
-.tour .app {
-  min-height: calc(100vh - 56px);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 96px 0;
-}
-.tour .app + .app { border-top: 1px solid var(--line); }
-.app-head { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
-.app-head img { width: 56px; height: 56px; border-radius: 13px; }
-.app-head h2 { font-size: 32px; font-weight: 500; letter-spacing: -0.02em; margin: 0; line-height: 1.15; }
-.app-head .ar { font-size: 20px; color: var(--muted); font-weight: 400; margin-inline-start: 8px; }
-.tagline { font-size: 32px; line-height: 40px; font-weight: 500; letter-spacing: -0.02em; margin: 0 0 24px; }
-.features { list-style: none; margin: 0; padding: 0; }
-.features li { padding: 12px 0; border-top: 1px solid var(--line); color: var(--text-2); }
-.features li strong { color: var(--text); font-weight: 500; }
-.shot-sm { display: none; }
-
-.device {
-  position: sticky;
-  top: calc(28px + 50vh - var(--dh) / 2);
-  height: var(--dh);
-  aspect-ratio: 1350 / 2760;
-  margin: calc(50vh - 28px - var(--dh) / 2) auto 0;
-  filter: drop-shadow(var(--shadow-phone));
-  transform: translateY(calc((1 - var(--e, 1)) * 48px)) scale(calc(0.9 + var(--e, 1) * 0.1));
-  will-change: transform;
-}
+/* Shared: an iPhone with a live screen. The screen sits in the bezel's see-through hole. */
+.device { position: relative; aspect-ratio: 1350 / 2760; filter: drop-shadow(var(--shadow-phone)); }
 .device .bezel { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .device .screen {
   position: absolute;
@@ -200,16 +165,198 @@ main { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
   width: 89.48%;
   height: 95.16%;
   object-fit: cover;
+  object-position: top;
   border-radius: 13.7% / 6.3%;
   background: #f2f2f7;
   opacity: 0;
-  transform: scale(0.985);
-  transition: opacity 450ms var(--ease), transform 450ms var(--ease);
+  transition: opacity 500ms var(--ease);
 }
-.device .screen.on { opacity: 1; transform: none; }
+.device .screen.on { opacity: 1; }
 
-.js .tour .features li { opacity: 0.28; transition: opacity 300ms var(--ease); }
-.js .tour .features li.on { opacity: 1; }
+.section-head h2 {
+  font-size: clamp(40px, 5.6vw, 64px);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  margin: 0 0 40px;
+}
+
+/* Get the highlights: big cards that scroll sideways; each plays its clip, then the next
+   card slides in. Dots and play/pause underneath, like Apple's. */
+.highlights { padding: 96px 0 64px; border-top: 1px solid var(--line); }
+.gallery {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(880px, 82%);
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  margin: 0 -32px;
+  padding: 0 32px;
+  scroll-padding: 0 32px;
+}
+.gallery::-webkit-scrollbar { display: none; }
+.card {
+  scroll-snap-align: start;
+  position: relative;
+  margin: 0;
+  height: min(600px, 72vh);
+  border-radius: 28px;
+  background: var(--raised);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.card figcaption {
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-align: center;
+  max-width: 30rem;
+  padding: 48px 32px 0;
+  opacity: 0.35;
+  transition: opacity 500ms var(--ease);
+}
+.card .device {
+  height: 118%;
+  margin-top: 32px;
+  flex: none;
+  transform: translateY(40px);
+  transition: transform 900ms var(--ease);
+}
+.card.on figcaption { opacity: 1; }
+.card.on .device { transform: none; }
+.gallery-controls { display: flex; justify-content: center; gap: 12px; margin-top: 28px; }
+.dots {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 52px;
+  padding: 0 22px;
+  border-radius: 26px;
+  background: var(--raised);
+}
+.dots button {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--text) 35%, transparent);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: width 400ms var(--ease), background-color 300ms;
+}
+.dots button.on { width: 48px; background: color-mix(in srgb, var(--text) 18%, transparent); }
+.dots button.on::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--text);
+  transform-origin: left;
+  transform: scaleX(var(--p, 0));
+}
+.playpause {
+  width: 52px;
+  height: 52px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--raised);
+  color: var(--text);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.playpause svg { width: 20px; height: 20px; fill: currentColor; }
+.playpause .i-play { display: none; }
+.playpause.paused .i-play { display: inline; }
+.playpause.paused .i-pause { display: none; }
+
+/* One phone, three apps: tap a pill and the same phone changes screen and zooms in on it. */
+.viewer { padding: 96px 0; border-top: 1px solid var(--line); }
+.viewer-body {
+  display: grid;
+  grid-template-columns: minmax(280px, 400px) 1fr;
+  gap: 32px;
+  align-items: center;
+}
+.viewer-nav { display: flex; align-items: center; gap: 16px; }
+.steps { display: flex; flex-direction: column; gap: 10px; }
+.step, .pills button {
+  border: 0;
+  background: var(--raised);
+  color: var(--text);
+  cursor: pointer;
+  font: inherit;
+}
+.step { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; }
+.step svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.step:disabled { opacity: 0.35; cursor: default; }
+.pills { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.pills button {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  text-align: left;
+  padding: 10px 18px 10px 10px;
+  border-radius: 24px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  transition: background-color 200ms var(--ease);
+}
+.pills button:hover { background: color-mix(in srgb, var(--raised) 80%, var(--text)); }
+.pills img { width: 24px; height: 24px; border-radius: 6px; flex: none; }
+.pills .more { display: none; font-weight: 400; color: var(--text-2); }
+.pills .more strong { color: var(--text); font-weight: 500; }
+.pills li.on button { border-radius: 20px; padding: 16px 20px 16px 12px; max-width: 360px; background: var(--card); box-shadow: 0 0 0 1px var(--line); }
+.pills li.on .name { display: none; }
+.pills li.on .more { display: block; animation: pill-in 400ms var(--ease); }
+@keyframes pill-in { from { opacity: 0; } to { opacity: 1; } }
+
+.viewer-stage {
+  position: relative;
+  height: min(680px, 80vh);
+  border-radius: 28px;
+  background: var(--raised);
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.viewer-stage .device {
+  height: 88%;
+  transition: transform 900ms var(--ease);
+}
+
+/* App stories: Apple-size headline, a short grid of what it does. */
+.story { padding: 120px 0 96px; border-top: 1px solid var(--line); }
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 19px;
+  font-weight: 500;
+  color: var(--text-2);
+  margin: 0 0 16px;
+}
+.eyebrow img { width: 40px; height: 40px; border-radius: 9px; }
+.eyebrow [lang="ar"] { color: var(--muted); font-weight: 400; }
+.story h2 {
+  font-size: clamp(44px, 7vw, 88px);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+  margin: 0 0 64px;
+}
+.story .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 48px; }
+.story .grid p { margin: 0; color: var(--text-2); font-size: 17px; }
+.story .grid strong { display: block; color: var(--text); font-weight: 500; font-size: 19px; margin-bottom: 4px; }
 
 /* Together */
 .together {
@@ -263,6 +410,7 @@ footer {
 }
 footer a { color: var(--muted); }
 footer .spacer { margin-right: auto; }
+footer .spacer a { color: var(--text-2); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
 
 /* Motion: one entrance on load, sections rise in as they scroll into view */
 .js .reveal { opacity: 0; transform: translateY(12px); }
@@ -288,9 +436,8 @@ footer .spacer { margin-right: auto; }
   html { scroll-behavior: auto; }
   .js .reveal, .js .phones img { opacity: 1; transform: none; translate: none; transition: none; }
   .js .chalk path { stroke-dashoffset: 0; transition: none; }
-  .js .tour .features li { opacity: 1; }
-  .device { transform: none; }
-  .device .screen { transition: none; }
+  .gallery { scroll-behavior: auto; }
+  .card .device, .viewer-stage .device, .device .screen, .card figcaption { transition: none; }
 }
 
 @media (max-width: 860px) {
@@ -301,12 +448,17 @@ footer .spacer { margin-right: auto; }
   .hero h1 { font-size: 40px; }
   .phones { height: 420px; }
   .together { grid-template-columns: 1fr; gap: 40px; padding: 64px 0; }
-  .tour { display: block; }
-  .tour .app { min-height: 0; padding: 64px 0; gap: 40px; }
-  .tour-device { display: none; }
-  .shot-sm { display: block; height: 480px; width: auto; margin: 0 auto; filter: drop-shadow(var(--shadow-phone)); }
-  .tagline { font-size: 26px; line-height: 32px; }
-  .js .tour .features li { opacity: 1; }
+  .highlights, .viewer { padding: 64px 0; }
+  .gallery { margin: 0 -20px; padding: 0 20px; scroll-padding: 0 20px; grid-auto-columns: 86%; gap: 12px; }
+  .card { height: 520px; }
+  .card figcaption { font-size: 19px; line-height: 26px; padding: 32px 20px 0; }
+  .viewer-body { grid-template-columns: 1fr; gap: 24px; }
+  .viewer-stage { order: -1; height: 520px; }
+  .steps { display: none; }
+  .pills { flex-direction: row; flex-wrap: wrap; }
+  .story { padding: 72px 0 64px; }
+  .story h2 { margin-bottom: 40px; }
+  .story .grid { grid-template-columns: 1fr; gap: 20px; }
   .together h2, .beta h2 { font-size: 32px; }
   .beta { padding: 64px 20px; }
 }
