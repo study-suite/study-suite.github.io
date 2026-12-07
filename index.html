@@ -9,7 +9,7 @@
   <meta property="og:description" content="Record the lecture, write it by hand, ask what you missed. Free beta on iPhone.">
   <meta property="og:image" content="img/muhandis-icon.png">
   <link rel="icon" href="img/favicon.png">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -40,7 +40,8 @@
       </div>
     </section>
 
-    <section class="app flip" id="muhandis">
+    <section class="app scrolly flip" id="muhandis">
+      <div class="stage">
       <div class="copy">
         <div class="app-head reveal">
           <img src="img/muhandis-icon.png" alt="">
@@ -48,17 +49,19 @@
         </div>
         <p class="tagline reveal" style="--d:60ms">Ask anything, out loud if you like</p>
         <ul class="features">
-          <li class="reveal" style="--d:100ms"><strong>Your pick of AI.</strong> Apple Intelligence on your iPhone, or your own key for OpenAI, Anthropic, Google and more.</li>
-          <li class="reveal" style="--d:150ms"><strong>Talk to the bear.</strong> Tap it and ask. It answers out loud, in the app and in CarPlay.</li>
-          <li class="reveal" style="--d:200ms"><strong>A team that works for you.</strong> Bots that look things up, browse websites and keep going when you switch apps.</li>
-          <li class="reveal" style="--d:250ms"><strong>Knows your day.</strong> Weather, calendar, reminders and places, when you allow it.</li>
-          <li class="reveal" style="--d:300ms"><strong>A widget to talk from.</strong> On your Home Screen and in CarPlay.</li>
+          <li data-d="100ms"><strong>Your pick of AI.</strong> Apple Intelligence on your iPhone, or your own key for OpenAI, Anthropic, Google and more.</li>
+          <li data-d="150ms"><strong>Talk to the bear.</strong> Tap it and ask. It answers out loud, in the app and in CarPlay.</li>
+          <li data-d="200ms"><strong>A team that works for you.</strong> Bots that look things up, browse websites and keep going when you switch apps.</li>
+          <li data-d="250ms"><strong>Knows your day.</strong> Weather, calendar, reminders and places, when you allow it.</li>
+          <li data-d="300ms"><strong>A widget to talk from.</strong> On your Home Screen and in CarPlay.</li>
         </ul>
       </div>
       <div class="shot reveal"><img src="img/muhandis-phone.png" alt="Muhandis home screen with the bear asking what we're working on" loading="lazy"></div>
+          </div>
     </section>
 
-    <section class="app" id="sabbora">
+    <section class="app scrolly" id="sabbora">
+      <div class="stage">
       <div class="copy">
         <div class="app-head reveal">
           <img src="img/sabbora-icon.png" alt="">
@@ -66,17 +69,19 @@
         </div>
         <p class="tagline reveal" style="--d:60ms">Your notes, written before class ends</p>
         <ul class="features">
-          <li class="reveal" style="--d:100ms"><strong>Captions as they speak.</strong> Press record and every word is written down, live, on your iPhone.</li>
-          <li class="reveal" style="--d:150ms"><strong>A recap for every lecture.</strong> Summary, key points, what's due, and a quiz to check yourself.</li>
-          <li class="reveal" style="--d:200ms"><strong>Photos of the board.</strong> Snap it and it's read into the notes.</li>
-          <li class="reveal" style="--d:250ms"><strong>English and Egyptian Arabic.</strong> Including the mix of both.</li>
-          <li class="reveal" style="--d:300ms"><strong>From your wrist.</strong> Start recording on Apple Watch, from Control Center or the Action Button.</li>
+          <li data-d="100ms"><strong>Captions as they speak.</strong> Press record and every word is written down, live, on your iPhone.</li>
+          <li data-d="150ms"><strong>A recap for every lecture.</strong> Summary, key points, what's due, and a quiz to check yourself.</li>
+          <li data-d="200ms"><strong>Photos of the board.</strong> Snap it and it's read into the notes.</li>
+          <li data-d="250ms"><strong>English and Egyptian Arabic.</strong> Including the mix of both.</li>
+          <li data-d="300ms"><strong>From your wrist.</strong> Start recording on Apple Watch, from Control Center or the Action Button.</li>
         </ul>
       </div>
       <div class="shot reveal"><img src="img/sabbora-phone.png" alt="A Sabbora recap of a lecture on recursion, with a summary, a to-do and key points" loading="lazy"></div>
+          </div>
     </section>
 
-    <section class="app flip" id="kurrasa">
+    <section class="app scrolly flip" id="kurrasa">
+      <div class="stage">
       <div class="copy">
         <div class="app-head reveal">
           <img src="img/kurrasa-icon.png" alt="">
@@ -84,14 +89,15 @@
         </div>
         <p class="tagline reveal" style="--d:60ms">Write it by hand, find it in a second</p>
         <ul class="features">
-          <li class="reveal" style="--d:100ms"><strong>Handwriting that feels right.</strong> Apple Pencil or your finger, with perfect shapes and a lasso.</li>
-          <li class="reveal" style="--d:150ms"><strong>Everything on one page.</strong> Typed text, photos, PDFs and audio.</li>
-          <li class="reveal" style="--d:200ms"><strong>Replay the class.</strong> Play the recording and your writing appears as it was said.</li>
-          <li class="reveal" style="--d:250ms"><strong>Search your handwriting.</strong> And ask questions about your notes.</li>
-          <li class="reveal" style="--d:300ms"><strong>On every device.</strong> Notes stay in sync through iCloud.</li>
+          <li data-d="100ms"><strong>Handwriting that feels right.</strong> Apple Pencil or your finger, with perfect shapes and a lasso.</li>
+          <li data-d="150ms"><strong>Everything on one page.</strong> Typed text, photos, PDFs and audio.</li>
+          <li data-d="200ms"><strong>Replay the class.</strong> Play the recording and your writing appears as it was said.</li>
+          <li data-d="250ms"><strong>Search your handwriting.</strong> And ask questions about your notes.</li>
+          <li data-d="300ms"><strong>On every device.</strong> Notes stay in sync through iCloud.</li>
         </ul>
       </div>
       <div class="shot reveal"><img src="img/kurrasa-phone.png" alt="Kurrasa's notes library with handwritten physics, waves and calculus notes" loading="lazy"></div>
+          </div>
     </section>
 
     <section class="together">
@@ -129,6 +135,6 @@
     <a href="privacy/">Privacy</a>
   </footer>
 
-  <script src="motion.js?v=2" defer></script>
+  <script src="motion.js?v=3" defer></script>
 </body>
 </html>
