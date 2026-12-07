@@ -89,7 +89,7 @@ main { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
 }
 .button:hover { text-decoration: none; filter: brightness(1.08); }
 .button.secondary { background: transparent; color: var(--blue); }
-.fine { font-size: 13px; color: var(--muted); margin-top: 14px; }
+.fine, .hero .fine, .beta .fine { font-size: 13px; color: var(--muted); margin-top: 14px; }
 
 /* App sections */
 .app {
